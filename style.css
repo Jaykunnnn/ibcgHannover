@@ -1,26 +1,55 @@
 /* 1. Reset & General Styles */
 body {
-    background-color: #f8f9fa;
+    background-color: #8fa1b3; /* bluish grey like template */
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    color: #444;
 }
 
-/* 2. Hover Dropdown Logic */
-/* We use min-width: 768px so hover only works on Desktop, not Mobile */
+/* Center content like template */
+.container {
+    max-width: 1100px;
+}
+
+
+/* 2. Header Styling */
+header {
+    border-bottom: none !important;
+}
+
+header .nav-link {
+    color: #e0e0e0;
+    font-weight: 300;
+}
+
+header .nav-link.active {
+    background: none;
+    color: white;
+}
+
+header .nav-link:hover {
+    color: white;
+}
+
+
+/* 3. Hover Dropdown Logic */
 @media (min-width: 768px) {
     .nav-item.dropdown:hover .dropdown-menu {
         display: block;
-        margin-top: 0; /* Prevents the menu from closing if there's a small gap */
+        margin-top: 0;
         opacity: 1;
         visibility: visible;
     }
 }
 
-/* 3. Dropdown Appearance & Animation */
+
+/* 4. Dropdown Animation */
 .dropdown-menu {
-    display: block; /* We control visibility via opacity for smoother effects */
+    display: block;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    transform: translateY(10px); /* Starts slightly lower for a "slide up" effect */
+    transition: all 0.25s ease;
+    transform: translateY(10px);
+    border-radius: 6px;
 }
 
 .nav-item.dropdown:hover .dropdown-menu {
@@ -29,31 +58,126 @@ body {
     transform: translateY(0);
 }
 
-/* 4. Carousel Customization (Optional) */
-.carousel-item img {
-    height: 500px; /* Force a consistent height for your church images */
-    object-fit: cover; /* Prevents images from looking squashed */
+
+/* 5. Carousel Styling (IMPORTANT) */
+.carousel {
+    margin: 20px auto;
+    max-width: 1100px;
 }
 
+.carousel-inner img {
+    height: 400px; /* softer than before */
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* white text box overlay like template */
+.carousel-caption {
+    background: rgba(255,255,255,0.9);
+    color: #555;
+    padding: 15px;
+    border-radius: 4px;
+    bottom: 20px;
+}
+
+
+/* 6. Accordion */
 .accordion-button::after {
-    filter: invert(1); /* makes arrow white */
+    filter: invert(1);
 }
 
 .accordion-button:not(.collapsed) {
-    color: #d4a24c; /* gold when open */
+    color: #d4a24c;
 }
 
+
+/* 7. Card Styling (KEY CHANGE) */
 .card {
-    border-radius: 15px;
-    overflow: hidden;
-    transition: transform 0.3s ease;
+    border: none !important;
+    border-radius: 4px; /* smaller = flatter */
+    background: #f5f5f5;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
 }
 
 .card:hover {
-    transform: scale(1.02);
+    transform: translateY(-3px); /* subtle instead of zoom */
 }
 
 .card img {
-    height: 300px;
+    height: 200px; /* smaller like template */
     object-fit: cover;
+}
+
+
+/* 8. Section Boxes (IMPORTANT) */
+.section-box {
+    background: #eeeeee;
+    padding: 30px;
+    margin: 20px auto;
+    border-radius: 4px;
+}
+
+
+/* 9. Buttons */
+.btn {
+    border-radius: 3px;
+}
+
+.btn-dark {
+    background-color: #5c6f82;
+    border: none;
+}
+
+.btn-dark:hover {
+    background-color: #4a5d6e;
+}
+
+
+/* 10. Social Icons */
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: #5c6f82;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.social-btn:hover {
+    background: #4a5d6e;
+}
+
+
+/************************************************************************************************** */
+/* Start Community below */
+
+/* Make cards equal height */
+.gc-slide {
+    background: #a8c4d6;
+    padding: 20px;
+    border-radius: 20px;
+    height: 100%;
+}
+
+/* Image styling */
+.gc-slide-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Better spacing for carousel */
+.carousel-item {
+    padding: 10px 40px;
+}
+
+/* White arrows */
+#gcCarousel .carousel-control-prev,
+#gcCarousel .carousel-control-next {
+    filter: invert(1);
 }

@@ -1,0 +1,72 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #4a3c35; /* Dark brown background */
+    color: white;
+}
+
+.pastors-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.header hr {
+    border: 0;
+    border-top: 1px solid #7a6a5f;
+    margin-top: 10px;
+}
+
+/* Flexbox Layout for the Cards */
+.pastor-card {
+    display: flex;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 30px;
+}
+
+/* Alternating background color like in your image */
+.pastor-card.alt-bg {
+    background-color: #634734; /* Slightly warmer brown */
+}
+
+.image-box {
+    flex: 0 0 200px; /* Fixed width for the image container */
+    height: 200px;
+    background-color: #e0e0e0; /* Placeholder color */
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-box {
+    flex: 1;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: justify;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 600px) {
+    .pastor-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header {
+        text-align: center;
+    }
+}
